@@ -1,11 +1,28 @@
 import "./styles.css";
-import plateImage from "./images/plate_of_veggies.png";
+import home from "./pages/home.js";
+import about from "./pages/about.js";
+import menu from "./pages/menu.js";
 
-const imageContainer = document.querySelector(".image-container");
-const img = document.createElement("img");
-img.src = plateImage;
-img.classList.add("rotate-img");
+const contentBox = document.querySelector("#content");
+const homeBtn = document.querySelector(".home-button");
+const aboutBtn = document.querySelector(".about-button");
+const menuBtn = document.querySelector(".menu-button");
 
-imageContainer.insertAdjacentElement("beforeend", img);
+let content = home;
+contentBox.insertAdjacentHTML("beforeend", content);
 
-// alert("The best restaurant in the world");
+function changeContent(parameter) {
+  contentBox.innerHTML = "";
+
+  contentBox.insertAdjacentHTML("beforeend", parameter);
+}
+
+homeBtn.addEventListener("click", () => {
+  changeContent(home);
+});
+menuBtn.addEventListener("click", () => {
+  changeContent(menu);
+});
+aboutBtn.addEventListener("click", () => {
+  changeContent(about);
+});

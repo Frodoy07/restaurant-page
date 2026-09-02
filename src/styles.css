@@ -192,7 +192,7 @@ header nav div > button,
 
 /* Animation */
 .rotate-img {
-  animation: spin 4s linear infinite;
+  animation: spin 10s linear infinite;
 }
 
 @keyframes spin {
